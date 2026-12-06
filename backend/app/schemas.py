@@ -19,6 +19,8 @@ class ActionResult(BaseModel):
     ok: bool
     message: str
     entry: dict[str, Any] | None = None
+    # 复验/录入等富动作返回的结构化判定（证据、入口、是否追加复验等）。
+    decision: dict[str, Any] | None = None
 
 
 class EntryPayload(BaseModel):
@@ -29,3 +31,5 @@ class EntryPayload(BaseModel):
 class ActionPayload(BaseModel):
     action: str
     remark: str | None = None
+    # 复验申领、原始检测单补报等动作需要携带样品/时间/结果等业务参数。
+    values: dict[str, Any] = Field(default_factory=dict)

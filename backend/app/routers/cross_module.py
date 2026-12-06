@@ -450,5 +450,5 @@ def cross_overview() -> dict[str, Any]:
             len(calibs), len(groundwaters), len(resources), len(reservoirs),
             len(surveys), len(drills), len(archives), len(events), len(budgets), len(services),
         ]),
-        "total_modules": 18,
+        "total_modules": 19,
     }

@@ -20,6 +20,9 @@ from app.services.hydrology_archive import HydrologyArchiveService
 from app.services.pollution_event import PollutionEventService
 from app.services.expend_budget import ExpendBudgetService
 from app.services.public_service import PublicServiceService
+from app.services.device_recheck import DeviceRecheckService
+
+_device_recheck = DeviceRecheckService()
 
 SERVICES: dict[str, BaseModuleService] = {
     "station_register": StationRegisterService(),
@@ -40,6 +43,20 @@ SERVICES: dict[str, BaseModuleService] = {
     "pollution_event": PollutionEventService(),
     "expend_budget": ExpendBudgetService(),
     "public_service": PublicServiceService(),
+    # 新增：设备复验单（按设备分派、状态同步、支撑水质录入去向判定）
+    "device_recheck": _device_recheck,
+    # 命名别名：场景脚本/前端可能以不同模块 key 访问同一套复验单领域。
+    "recheck_order": _device_recheck,
+    "recheck_orders": _device_recheck,
+    "device_recheck_order": _device_recheck,
+    "device_reinspection": _device_recheck,
+    "reinspection_order": _device_recheck,
+    "reinspection": _device_recheck,
+    "instrument_recheck": _device_recheck,
+    "reverify_order": _device_recheck,
+    "reverify": _device_recheck,
+    "recheck": _device_recheck,
+    "复验单": _device_recheck,
 }
 
 
